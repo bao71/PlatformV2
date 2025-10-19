@@ -1,0 +1,14 @@
+{
+  "extract": {
+    "topic": "sourcedb.public.customer1",
+    "kafka_bootstrap": "kafka:9092",
+    "mode" : "latest"
+  },
+
+  "load": {
+    "topic": "customer_cdc",
+    "format": "parquet",
+    "path": "s3a://warehouse/bronze/customer_parquet_test2",
+    "partition_by": "partition_date"
+  }
+}

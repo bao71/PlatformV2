@@ -1,0 +1,67 @@
+# =========================
+# JARs / Binaries
+# =========================
+FULLOPTION/jars/
+*.jar
+*.zip
+*.tar
+*.gz
+
+# =========================
+# Python cache
+# =========================
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+dist/
+build/
+
+# =========================
+# Spark & Airflow temp/checkpoints
+# =========================
+spark-warehouse/
+tmp/
+checkpoints/
+spark-checkpoints/
+logs/
+*.crc
+*.snappy.parquet
+.derby/
+.metastore_db/
+
+# =========================
+# Environment
+# =========================
+.env
+.env.*
+*.key
+*.pem
+
+# =========================
+# Data (MinIO, S3, local data)
+# =========================
+warehouse/
+raw/
+sales/
+*.parquet
+*.csv
+*.orc
+*.avro
+
+# =========================
+# IDE / OS Files
+# =========================
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# =========================
+# Docker / Compose
+# =========================
+*.pid
+*.sock
+docker-compose.override.yml
+docker-compose.local.yml

@@ -1,0 +1,32 @@
+{
+    "extract":
+        {
+            "table": "public.customer",
+            "url": "jdbc:postgresql://postgres-source:5432/sourcedb",
+            "properties": {
+                "user": "source_user",
+                "password": "source_pass",
+                "driver": "org.postgresql.Driver"
+            },
+            "type": "read_jdbc"
+        }
+    ,
+      "transform": [
+        {
+            "op": "withColumn",
+            "args": {
+                "colName": "partition_date",
+                "col": "F.to_date(F.col('updated_timestamp'))"
+            }
+        }
+      ],
+        "load": {
+        "type": "file",
+        "mode": "overwrite",
+        "format": "parquet",
+        "partition_by": [
+            "partition_date"
+        ],
+        "path": "s3a://warehouse/bronze/customer_parquet_test2"
+    }
+}

@@ -1,0 +1,25 @@
+{
+  "extract": {
+    "file_format": "parquet",
+    "file_path": "s3a://warehouse/bronze/customer_parquet_test2/",
+    "name": "bronze",
+    "type": "read_file"
+  },
+
+  "transform": [
+    {
+      "op": "withColumn",
+      "args": {
+        "colName": "partition_date",
+        "col": "F.to_date(F.col('updated_timestamp'))"
+      }
+    }
+  ],
+
+  "load": {
+    "type": "scd2",
+    "format": "iceberg",
+    "path": "iceberg.silver.customer_scd2",
+    "partition_by": "partition_date"
+  }
+}
